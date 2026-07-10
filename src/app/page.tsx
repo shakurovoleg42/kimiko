@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <div className="flex flex-col w-full overflow-hidden">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-pink-50/70 via-white to-pink-50/30 py-20 lg:py-28 border-b border-pink-100/50">
+      <section className="relative bg-gradient-to-br from-pink-50/40 via-white to-pink-50/20 py-20 lg:py-28 border-b border-slate-100/85">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
           {/* Left Text */}
@@ -73,7 +73,7 @@ export default function Home() {
             <div className="absolute -top-6 -left-6 w-16 h-16 bg-pink-100 rounded-full blur-2xl opacity-70 -z-10" />
             <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-pink-200 rounded-full blur-3xl opacity-50 -z-10" />
             
-            <div className="relative w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+            <div className="relative w-full h-full rounded-[32px] md:rounded-[40px] overflow-hidden border-8 border-white shadow-2xl">
               <Image
                 src="/kimiko-assets/philadelphia.jpg"
                 alt="Изысканные роллы Филадельфия Классик"
@@ -106,9 +106,9 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4 }}
-              className="p-8 rounded-2xl border border-pink-100 hover:border-primary/20 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4 text-center group"
+              className="p-8 rounded-[32px] border border-slate-100 hover:border-primary/10 bg-slate-50/40 hover:bg-white hover:shadow-[0_20px_50px_rgba(224,96,126,0.08)] hover:-translate-y-1 transition-all duration-500 space-y-4 text-center group"
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-pink-100 text-primary group-hover:scale-110 transition-transform duration-300">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-50 text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                 <Award className="w-7 h-7" />
               </div>
               <h3 className="text-lg font-bold text-slate-800">Премиум ингредиенты</h3>
@@ -123,9 +123,9 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.15 }}
-              className="p-8 rounded-2xl border border-pink-100 hover:border-primary/20 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4 text-center group"
+              className="p-8 rounded-[32px] border border-slate-100 hover:border-primary/10 bg-slate-50/40 hover:bg-white hover:shadow-[0_20px_50px_rgba(224,96,126,0.08)] hover:-translate-y-1 transition-all duration-500 space-y-4 text-center group"
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-pink-100 text-primary group-hover:scale-110 transition-transform duration-300">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-50 text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                 <Compass className="w-7 h-7" />
               </div>
               <h3 className="text-lg font-bold text-slate-800">Мастера своего дела</h3>
@@ -140,9 +140,9 @@ export default function Home() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.3 }}
-              className="p-8 rounded-2xl border border-pink-100 hover:border-primary/20 bg-slate-50/50 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4 text-center group"
+              className="p-8 rounded-[32px] border border-slate-100 hover:border-primary/10 bg-slate-50/40 hover:bg-white hover:shadow-[0_20px_50px_rgba(224,96,126,0.08)] hover:-translate-y-1 transition-all duration-500 space-y-4 text-center group"
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-pink-100 text-primary group-hover:scale-110 transition-transform duration-300">
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-50 text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                 <ShieldAlert className="w-7 h-7" />
               </div>
               <h3 className="text-lg font-bold text-slate-800">Контроль свежести</h3>
@@ -196,7 +196,7 @@ export default function Home() {
 
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-pink-100 text-primary flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-pink-50 text-primary flex items-center justify-center shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
@@ -208,7 +208,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-pink-100 text-primary flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-pink-50 text-primary flex items-center justify-center shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
@@ -225,7 +225,7 @@ export default function Home() {
                 </div>
 
                 <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-xl bg-pink-100 text-primary flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-2xl bg-pink-50 text-primary flex items-center justify-center shrink-0">
                     <Clock className="w-5 h-5" />
                   </div>
                   <div>
@@ -239,17 +239,16 @@ export default function Home() {
             </div>
 
             {/* Map Frame */}
-            <div className="lg:col-span-7 w-full h-[400px] rounded-3xl overflow-hidden border border-pink-100 shadow-xl bg-slate-100 relative">
-              {/* Tashkent Chilonzor lakomka location yandex map */}
+            <div className="lg:col-span-7 w-full h-[420px] rounded-[32px] overflow-hidden border border-slate-100 shadow-xl bg-slate-50 relative">
               <iframe
-                src="https://yandex.ru/map-widget/v1/?ll=69.215582%2C41.285815&mode=search&oid=165842563385&z=17"
+                src="https://yandex.ru/map-widget/v1/?ll=69.6358%2C40.9069&z=16&text=%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%2C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%D0%90%D1%85%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B0%D0%BD%2C%201-%D0%B9%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%2C%20%D0%B4%D0%BE%D0%BC%2023"
                 width="100%"
                 height="100%"
                 frameBorder="0"
                 allowFullScreen={true}
                 className="absolute inset-0"
                 style={{ border: 0 }}
-                title="Yandex Map showing KIMIKO location at Chilonzor 1"
+                title="Yandex Map showing KIMIKO location at Ahangaran 1"
               ></iframe>
             </div>
 

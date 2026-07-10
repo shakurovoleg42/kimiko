@@ -120,9 +120,6 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-md bg-white border-none shadow-2xl">
-        {/* Mobile drawer handle pill */}
-        <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto -mt-1 mb-1 sm:hidden flex-shrink-0" />
-
         <DialogHeader className="space-y-1">
           <div className="flex items-center gap-2 text-primary">
             <ShoppingBag className="w-5 h-5 flex-shrink-0" />

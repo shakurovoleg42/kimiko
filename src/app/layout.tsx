@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 import { CartProvider } from "@/components/CartContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { ClientLayoutWrapper } from "@/components/ClientLayoutWrapper";
 
 export const metadata: Metadata = {
   title: "KIMIKO — Доставка Суши и Роллов в Ахангаране",
@@ -33,9 +34,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <CartProvider>
-          <Header />
-          <main className="flex-grow">{children}</main>
-          <Footer />
+          <ClientLayoutWrapper>
+            <Header />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+          </ClientLayoutWrapper>
         </CartProvider>
       </body>
     </html>

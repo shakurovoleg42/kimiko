@@ -53,11 +53,11 @@ function DialogContent({
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
-          "fixed z-50 grid w-full gap-4 bg-popover text-sm text-popover-foreground shadow-2xl duration-200 ease-out outline-none max-h-[92dvh] overflow-y-auto pb-safe",
-          // Mobile (default): bottom drawer
-          "bottom-0 top-auto left-0 right-0 translate-y-full max-w-full rounded-t-2xl rounded-b-none border-t border-slate-100 p-5 data-open:translate-y-0 data-open:animate-in data-open:fade-in-0 data-closed:translate-y-full data-closed:animate-out data-closed:fade-out-0",
-          // Desktop (sm): centered dialog
-          "sm:top-1/2 sm:left-1/2 sm:bottom-auto sm:right-auto sm:-translate-x-1/2 sm:-translate-y-1/2 sm:translate-y-0 sm:max-w-md sm:rounded-xl sm:border sm:p-6 sm:max-h-[85vh] sm:data-open:zoom-in-95 sm:data-closed:zoom-out-95",
+          "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-5 text-sm text-popover-foreground shadow-2xl border border-slate-100 outline-none duration-150 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+          // Scrollable layout for tall content or when keyboard is open
+          "max-h-[90dvh] overflow-y-auto pb-safe",
+          // Desktop styles
+          "sm:max-w-md sm:p-6",
           className
         )}
         {...props}
