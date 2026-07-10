@@ -10,29 +10,13 @@ interface ClientLayoutWrapperProps {
 
 export function ClientLayoutWrapper({ children }: ClientLayoutWrapperProps) {
   const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // Fake loading progress
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
-        }
-        return prev + 10;
-      });
-    }, 120);
-
-    // Hide loader after loading completes (around 1.5 seconds)
-    const timer = setTimeout(() => {
+    // Hide loader immediately after client-side mount for instant site access
+    const frame = requestAnimationFrame(() => {
       setLoading(false);
-    }, 1600);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(timer);
-    };
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
@@ -44,27 +28,50 @@ export function ClientLayoutWrapper({ children }: ClientLayoutWrapperProps) {
             initial={{ opacity: 1 }}
             exit={{ 
               opacity: 0,
-              scale: 1.05,
-              filter: "blur(10px)",
-              transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } 
+              scale: 1.02,
+              filter: "blur(8px)",
+              transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } 
             }}
-            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-slate-950 text-white select-none"
+            className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-slate-950 text-white select-none pointer-events-none"
           >
-            {/* Glowing background radial blur */}
-            <div className="absolute w-[280px] h-[280px] md:w-[400px] md:h-[400px] bg-primary/20 rounded-full blur-[80px] md:blur-[120px] animate-pulse" />
+            {/* Pulsing background radial glow */}
+            <motion.div
+              animate={{ 
+                scale: [1, 1.15, 1],
+                opacity: [0.15, 0.3, 0.15]
+              }}
+              transition={{ 
+                repeat: Infinity, 
+                duration: 2, 
+                ease: "easeInOut" 
+              }}
+              className="absolute w-[280px] h-[280px] md:w-[400px] md:h-[400px] bg-primary rounded-full blur-[80px] md:blur-[120px]"
+            />
             
-            <div className="relative flex flex-col items-center space-y-8 z-10">
-              {/* Pulsing logo with animated border */}
+            <div className="relative flex flex-col items-center space-y-6 z-10">
+              {/* Premium breathing/pulsing logo container */}
               <motion.div 
-                initial={{ scale: 0.8, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 100, damping: 15 }}
-                className="relative w-32 h-32 md:w-36 md:h-36 rounded-full p-1 bg-gradient-to-tr from-primary via-pink-500 to-rose-400 animate-spin-slow shadow-[0_0_30px_rgba(224,96,126,0.3)]"
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ 
+                  scale: [0.96, 1.04, 0.96],
+                  opacity: 1 
+                }}
+                transition={{ 
+                  scale: {
+                    repeat: Infinity,
+                    duration: 2,
+                    ease: "easeInOut"
+                  },
+                  opacity: {
+                    duration: 0.25
+                  }
+                }}
+                className="relative w-32 h-32 md:w-36 md:h-36 rounded-full p-1 bg-white border border-primary/20 shadow-[0_0_35px_rgba(224,96,126,0.2)]"
               >
-                <div className="w-full h-full rounded-full overflow-hidden bg-white p-0.5 relative">
+                <div className="w-full h-full rounded-full overflow-hidden relative">
                   <Image
                     src="/kimiko-assets/logo.jpg"
-                    alt="KIMIKO Loading..."
+                    alt="KIMIKO"
                     fill
                     priority
                     sizes="144px"
@@ -73,38 +80,22 @@ export function ClientLayoutWrapper({ children }: ClientLayoutWrapperProps) {
                 </div>
               </motion.div>
 
-              {/* Progress Indicator */}
-              <div className="flex flex-col items-center space-y-1">
+              {/* Title & Subtitle */}
+              <div className="flex flex-col items-center space-y-1 text-center">
                 <motion.h2
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="text-3xl font-black tracking-widest text-white font-sans uppercase leading-none"
+                  className="text-2xl font-black tracking-widest text-white font-sans uppercase leading-none"
                 >
                   KIMIKO
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 0.6 }}
-                  transition={{ delay: 0.4 }}
-                  className="text-[10px] uppercase tracking-[0.3em] text-primary font-bold mt-1.5"
+                  className="text-[9px] uppercase tracking-[0.25em] text-primary font-bold mt-1"
                 >
                   Sushi & Rolls
                 </motion.p>
-              </div>
-
-              {/* Loader progress bar */}
-              <div className="flex flex-col items-center space-y-2">
-                <div className="w-48 h-1 bg-white/10 rounded-full overflow-hidden relative">
-                  <motion.div
-                    className="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-primary via-pink-500 to-rose-400 rounded-full"
-                    style={{ width: `${progress}%` }}
-                    transition={{ ease: "easeInOut" }}
-                  />
-                </div>
-                <span className="text-[10px] font-mono text-slate-500 tracking-wider">
-                  {progress}%
-                </span>
               </div>
             </div>
           </motion.div>

@@ -131,8 +131,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         }),
       });
 
+      if (!response.ok) {
+        console.error("API response error status:", response.status);
+        return {
+          success: false,
+          message: `Ошибка сервера (${response.status}). Пожалуйста, попробуйте написать напрямую в Telegram.`,
+        };
+      }
+
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        console.error("API response is not JSON:", contentType);
+        return {
+          success: false,
+          message: "Некорректный ответ от сервера. Пожалуйста, оформите заказ напрямую через Telegram.",
+        };
+      }
+
       const data = await response.json();
-      if (response.ok && data.success) {
+      if (data.success) {
         clearCart();
         return { success: true, message: data.message };
       } else {
@@ -140,8 +157,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (error) {
       console.error("Checkout error:", error);
-      // Fallback: If static site has no active api, we can open direct Telegram link with order text as a fallback!
-      return { success: false, message: "Не удалось отправить автоматически. Пожалуйста, оформите заказ через кнопку ручного заказа в Telegram!" };
+      return {
+        success: false,
+        message: "Не удалось отправить автоматически (сетевая ошибка). Пожалуйста, оформите заказ напрямую в Telegram!",
+      };
     }
   };
 
