@@ -126,7 +126,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         },
         body: JSON.stringify({
           name: checkoutData.name,
-          email: checkoutData.phone,
           message: orderDetails,
         }),
       });

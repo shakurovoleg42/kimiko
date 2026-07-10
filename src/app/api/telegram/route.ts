@@ -22,7 +22,7 @@ export async function OPTIONS() {
 
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    const { name, message } = await request.json();
 
     const TELEGRAM_TOKEN = process.env.TELEGRAM_TOKEN;
     const CHAT_ID = process.env.CHAT_ID;
@@ -49,14 +49,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Format message
-    const formattedEmail = email && email.trim() ? email.trim() : "Не указан";
-    const formattedText = `📩 *Новая заявка с сайта:*
-👤 *Имя:* ${name.trim()}
-📧 *Email:* ${formattedEmail}
-📝 *Сообщение:*
-${message.trim()}`;
-
     // Send to Telegram using native fetch
     const url = `https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`;
     const response = await fetch(url, {
@@ -66,7 +58,7 @@ ${message.trim()}`;
       },
       body: JSON.stringify({
         chat_id: CHAT_ID,
-        text: formattedText,
+        text: message.trim(),
         parse_mode: "Markdown",
       }),
     });
