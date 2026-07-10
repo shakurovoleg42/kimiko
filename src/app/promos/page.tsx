@@ -59,9 +59,10 @@ export default function PromosPage() {
             return (
               <motion.div
                 key={promo.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
+                initial={{ opacity: 0, scale: 0.92 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className="bg-white rounded-2xl p-6 border border-pink-100 hover:border-primary/20 shadow-xs hover:shadow-xl transition-all duration-300 relative overflow-hidden group flex flex-col justify-between min-h-[220px]"
               >
                 <div className="absolute top-0 right-0 w-24 h-24 bg-pink-50 rounded-full blur-2xl group-hover:bg-pink-100 transition-colors -z-10" />

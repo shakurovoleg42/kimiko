@@ -102,10 +102,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Feature 1 */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4 }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="p-8 rounded-[32px] border border-slate-100 hover:border-primary/10 bg-slate-50/40 hover:bg-white hover:shadow-[0_20px_50px_rgba(224,96,126,0.08)] hover:-translate-y-1 transition-all duration-500 space-y-4 text-center group"
             >
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-50 text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
@@ -119,10 +119,10 @@ export default function Home() {
 
             {/* Feature 2 */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.15 }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               className="p-8 rounded-[32px] border border-slate-100 hover:border-primary/10 bg-slate-50/40 hover:bg-white hover:shadow-[0_20px_50px_rgba(224,96,126,0.08)] hover:-translate-y-1 transition-all duration-500 space-y-4 text-center group"
             >
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-50 text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
@@ -136,10 +136,10 @@ export default function Home() {
 
             {/* Feature 3 */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.3 }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="p-8 rounded-[32px] border border-slate-100 hover:border-primary/10 bg-slate-50/40 hover:bg-white hover:shadow-[0_20px_50px_rgba(224,96,126,0.08)] hover:-translate-y-1 transition-all duration-500 space-y-4 text-center group"
             >
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-pink-50 text-primary group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
