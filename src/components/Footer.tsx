@@ -105,7 +105,7 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                 <span className="text-slate-300 leading-relaxed">
-                  Чиланзар, 1-й квартал, дом 23 (сзади здания «Лакомки»), г. Ташкент
+                  г. Ахангаран, 1-й квартал, дом 23 (сзади здания «Лакомки»)
                 </span>
               </li>
             </ul>

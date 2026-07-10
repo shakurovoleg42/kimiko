@@ -17,8 +17,8 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "KIMIKO — Доставка Суши и Роллов в Ташкенте",
-  description: "Заказывайте изысканные японские роллы и суши KIMIKO в Ташкенте с быстрой доставкой. Свежие ингредиенты, акции и комбо-наборы.",
+  title: "KIMIKO — Доставка Суши и Роллов в Ахангаране",
+  description: "Заказывайте изысканные японские роллы и суши KIMIKO в Ахангаране с быстрой доставкой. Свежие ингредиенты, акции и комбо-наборы.",
 };
 
 export default function RootLayout({

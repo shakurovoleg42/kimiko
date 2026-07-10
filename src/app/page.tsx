@@ -38,7 +38,7 @@ export default function Home() {
             </h1>
             
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
-              Свежайшие суши и роллы с доставкой прямо к вашему столу в Ташкенте. Почувствуйте гармонию вкуса в каждом кусочке.
+              Свежайшие суши и роллы с доставкой прямо к вашему столу в Ахангаране. Почувствуйте гармонию вкуса в каждом кусочке.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
@@ -202,7 +202,7 @@ export default function Home() {
                   <div>
                     <h4 className="font-bold text-slate-800 text-sm">Адрес</h4>
                     <span className="text-slate-600 text-xs block mt-1 leading-relaxed">
-                      Узбекистан, г. Ташкент, Чиланзар, 1-й квартал, дом 23 (сзади здания «Лакомки»)
+                      г. Ахангаран, 1-й квартал, дом 23 (сзади здания «Лакомки»)
                     </span>
                   </div>
                 </div>

@@ -19,7 +19,7 @@ export default function ContactsPage() {
             Контакты и Доставка
           </h1>
           <p className="text-slate-500 text-xs sm:text-sm">
-            Адрес нашего суши-бара, контактные данные, интерактивная карта и условия доставки по Ташкенту.
+            Адрес нашего суши-бара, контактные данные, интерактивная карта и условия доставки по Ахангарану.
           </p>
         </div>
 
@@ -36,7 +36,7 @@ export default function ContactsPage() {
                 <div>
                   <h4 className="font-bold text-slate-800 text-sm">Адрес суши-бара</h4>
                   <span className="text-slate-600 text-xs block mt-1 leading-relaxed">
-                    Республика Узбекистан, г. Ташкент, Чиланзарский район, 1-й квартал, дом 23 (сзади здания «Лакомки»)
+                    Республика Узбекистан, г. Ахангаран, 1-й квартал, дом 23 (сзади здания «Лакомки»)
                   </span>
                 </div>
               </div>
@@ -91,7 +91,7 @@ export default function ContactsPage() {
                 <h3>Условия доставки</h3>
               </div>
               <ul className="space-y-2.5 text-xs text-slate-600 list-disc list-inside leading-relaxed">
-                <li>Доставка осуществляется по всему городу Ташкент.</li>
+                <li>Доставка осуществляется по всему городу Ахангаран.</li>
                 <li><strong>Бесплатная доставка</strong> в радиусе 3-х км при заказе от 100 000 сум.</li>
                 <li>В отдаленные районы города стоимость рассчитывается по тарифам службы Яндекс.Доставка.</li>
                 <li>Время доставки: от 35 до 60 минут в зависимости от загруженности дорог.</li>
@@ -102,14 +102,14 @@ export default function ContactsPage() {
           {/* Interactive Map */}
           <div className="lg:col-span-7 bg-white p-4 rounded-2xl border border-pink-100 shadow-sm h-[400px] lg:h-auto min-h-[400px] relative overflow-hidden">
             <iframe
-              src="https://yandex.ru/map-widget/v1/?ll=69.215582%2C41.285815&mode=search&oid=165842563385&z=17"
+              src="https://yandex.ru/map-widget/v1/?ll=69.6358%2C40.9069&z=16&text=%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D0%B8%D1%81%D1%82%D0%B0%D0%BD%2C%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%D0%90%D1%85%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B0%D0%BD%2C%201-%D0%B9%20%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B0%D0%BB%2C%20%D0%B4%D0%BE%D0%BC%2023"
               width="100%"
               height="100%"
               frameBorder="0"
               allowFullScreen={true}
               className="absolute inset-0"
               style={{ border: 0 }}
-              title="Yandex Map showing KIMIKO location at Chilonzor 1"
+              title="Yandex Map showing KIMIKO location at Ahangaran 1"
             ></iframe>
           </div>
         </div>

@@ -37,7 +37,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       const stored = sessionStorage.getItem("kimiko-cart");
       if (stored) {
         try {
-          setItems(JSON.parse(stored));
+          const parsed = JSON.parse(stored);
+          const frame = requestAnimationFrame(() => {
+            setItems(parsed);
+          });
+          return () => cancelAnimationFrame(frame);
         } catch (e) {
           console.error("Error parsing cart", e);
         }
