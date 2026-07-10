@@ -1,5 +1,26 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+Read CLAUDE.md and Obsidian knowledge base first.
+Use my existing engineering patterns.
+After finishing update the knowledge base.
+/home/oleg/Документы/церебро - obsidian path
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Нужно создать сайт для кафе ОЧЕНЬ ВАЖНО в цветах логотипа (kimiko.jpg) должен быть самый обычный лэндинг
+адрес и конт. инфа: +99897 345 13 00
++99890 975 52 18
+1квартал 23дом сзади здания Лакомки
+
+будут:
+• фотографии блюд;
+• меню с ценами;
+• акции и комбо;
+• адрес, карта и время работы;
+• кнопка «Заказать в Telegram».
+
+можно будет выбирать делать вариации например калифорния ролл с Крабом или угрем или с лососем
+
+должно быть несколько страниц с всякими элементами из schadcn. цвета сайты должны быть в света с логотипом (kimiko.jpg)
+
+должны быть анимации у кнопок ублоков, светлая тема, русский язык
+
+проект должен быть на next export (out но не делай билд каждый раз)
+
+должен быть следующий функционал: Пользователь выбирает продукт и его вариацию если есть и записывается в json пока сессия активна и заказ будет оформляться через телеграм и правильным описанием чтоб все было правильно - пусть отправляется сюда в телеграм из этого проекта: /home/oleg/Рабочий стол/mesite/portfolio-front/ env пока создай локальный
